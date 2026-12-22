@@ -1023,6 +1023,26 @@ function buildNav(filter=''){
       nav.appendChild(row);
     });
   });
+  const mathLabDoors=[
+    {label:'🎵 Math Music - Music Lab', href:'/math-lab/index.html#music', kw:'math lab music phonk fourier fm audio'},
+    {label:'🎨 Math Visuals - Visual Lab', href:'/math-lab/index.html#visual', kw:'math lab visuals pixel lagoon underwater ascii'},
+    {label:'🎬 Dual Blades Game - Story Mode', href:'/math-lab/index.html#story', kw:'math lab story dual blades game chapters'}
+  ].filter(d=>!q || d.label.toLowerCase().includes(q) || d.kw.includes(q));
+  if(mathLabDoors.length){
+    totalMatches+=mathLabDoors.length;
+    let h=document.createElement('div'); h.className='nav-sec'; h.innerText='Math Lab'; nav.appendChild(h);
+    mathLabDoors.forEach(d=>{
+      let row=document.createElement('div'); row.className='nb-row';
+      let a=document.createElement('a');
+      a.className='nb';
+      a.href=d.href;
+      a.style.textDecoration='none';
+      a.style.display='block';
+      a.innerText=d.label;
+      row.appendChild(a);
+      nav.appendChild(row);
+    });
+  }
   if(!totalMatches){
     const empty=document.createElement('div');
     empty.className='nav-empty';
